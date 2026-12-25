@@ -1,0 +1,22 @@
+name: sync-from-aven-skills
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy skills from aven-skills (additive only, never deletes)
+        run: |
+          git clone --depth 1 https://github.com/abdulrahmankishk/aven-skills.git /tmp/src
+          mkdir -p skills
+          cp -R /tmp/src/.agents/skills/. skills/
+          find skills -name .git -type d -prune -exec rm -rf {} +
+          echo "skills now: $(ls -1 skills | wc -l)"
+          git config user.name "aven-skills-bot"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Sync skills from aven-skills [skip ci]" || true
+          git push
