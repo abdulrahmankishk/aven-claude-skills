@@ -98,6 +98,18 @@ data-company-verify,data/03-company-verify,تأكيد شركة من السجل �
 data-email-verify,data/04-email-verify,تأكيد إيميلات قبل الإرسال — قبل أي إرسال جماعي
 data-excel-report,data/05-excel-report,إكسل منسّق من أي CSV — لما تحتاج تسلّم تقرير لعميل أو
 data-pdpl-guardrails,data/06-pdpl-guardrails,ضوابط قانون حماية البيانات — أي شغل فيه بيانات عملاء
+ecc-video-editing,ecc/01-video-editing,AI-assisted video editing workflows for cutting
+ecc-content-engine,ecc/02-content-engine,Create platform-native content systems for X
+ecc-crosspost,ecc/03-crosspost,Multi-platform content distribution across X
+ecc-brand-discovery,ecc/04-brand-discovery,>-
+ecc-brand-voice,ecc/05-brand-voice,Build a source-derived writing style profile from real
+ecc-market-research,ecc/06-market-research,"Conduct market research, competitive analysis"
+ecc-competitive-platform-analysis,ecc/07-competitive-platform-analysis,>-
+ecc-deep-research,ecc/08-deep-research,Multi-source deep research using firecrawl and exa
+ecc-strategic-compact,ecc/09-strategic-compact,Suggests manual context compaction at logical
+ecc-unified-memory,ecc/10-unified-memory,"Share durable, inspectable context and handoffs"
+ecc-article-writing,ecc/11-article-writing,"Write articles, guides, blog posts, tutorials"
+ecc-fal-ai-media,ecc/12-fal-ai-media,Unified media generation via fal.ai MCP — image
 economy-macro-dashboard,economy/01-macro-dashboard,لوحة مؤشرات الاقتصاد — لما تحتاج تتكلم بثقة عن الفايدة
 economy-interest-impact,economy/02-interest-impact,أثر الفايدة على السوق — لما عميل يسأل «أستنى لما
 economy-price-index,economy/03-price-index,مؤشر أسعار عقاري محلي — لما تعايز تتابع تغيّر الأسعار
