@@ -1,0 +1,31 @@
+name: unpack-skills
+on:
+  push:
+    paths:
+      - '*.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild skills and agency from the zip
+        run: |
+          ZIP=$(ls -1 *.zip 2>/dev/null | head -1)
+          echo "using zip: $ZIP"
+          rm -rf /tmp/unpacked
+          mkdir -p /tmp/unpacked
+          unzip -q "$ZIP" -d /tmp/unpacked
+          rm -rf skills agency
+          cp -R /tmp/unpacked/aven-claude-skills-repo/. .
+          find . -mindepth 2 -name .git -type d -prune -exec rm -rf {} +
+          rm -f *.zip
+          echo "skills: $(ls -1 skills | wc -l) | agency files: $(find agency -name '*.md' | wc -l)"
+          git config user.name "aven-skills-bot"
+          git config user.email "actions@github.com"
+          rm -f .git/index
+          git add -A
+          git commit -m "Unpack skills into skills/ and agency/ [skip ci]" || true
+          git push
